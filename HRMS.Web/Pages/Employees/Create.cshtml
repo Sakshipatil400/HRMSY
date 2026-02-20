@@ -1,0 +1,91 @@
+﻿@page
+@model HRMS.Web.Pages.Employees.CreateModel
+@{
+    ViewData["Title"] = "Add Employee";
+    ViewData["ActivePage"] = "Employees";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0"><i class="bi bi-person-plus text-primary"></i> Add New Employee</h4>
+    <a href="/Employees" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Back to List
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <div class="row g-3">
+                <div class="col-12">
+                    <h6 class="fw-bold text-muted border-bottom pb-2">
+                        <i class="bi bi-person"></i> Personal Information
+                    </h6>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Input.FirstName" class="form-label fw-semibold">First Name</label>
+                    <input asp-for="Input.FirstName" class="form-control" placeholder="John" />
+                    <span asp-validation-for="Input.FirstName" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Input.LastName" class="form-label fw-semibold">Last Name</label>
+                    <input asp-for="Input.LastName" class="form-control" placeholder="Doe" />
+                    <span asp-validation-for="Input.LastName" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Input.Email" class="form-label fw-semibold">Email</label>
+                    <input asp-for="Input.Email" class="form-control" placeholder="john@company.com" />
+                    <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Input.Phone" class="form-label fw-semibold">Phone</label>
+                    <input asp-for="Input.Phone" class="form-control" placeholder="+91 9876543210" />
+                    <span asp-validation-for="Input.Phone" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Input.DateOfBirth" class="form-label fw-semibold">Date of Birth</label>
+                    <input asp-for="Input.DateOfBirth" type="date" class="form-control" />
+                    <span asp-validation-for="Input.DateOfBirth" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Input.DateOfJoining" class="form-label fw-semibold">Date of Joining</label>
+                    <input asp-for="Input.DateOfJoining" type="date" class="form-control" />
+                    <span asp-validation-for="Input.DateOfJoining" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Input.Address" class="form-label fw-semibold">Address</label>
+                    <textarea asp-for="Input.Address" class="form-control" rows="2" placeholder="Full address"></textarea>
+                </div>
+                <div class="col-12 mt-2">
+                    <h6 class="fw-bold text-muted border-bottom pb-2">
+                        <i class="bi bi-building"></i> Work Information
+                    </h6>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Input.DepartmentId" class="form-label fw-semibold">Department</label>
+                    <select asp-for="Input.DepartmentId" class="form-select" asp-items="Model.DepartmentList">
+                        <option value="">-- Select Department --</option>
+                    </select>
+                    <span asp-validation-for="Input.DepartmentId" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Input.DesignationId" class="form-label fw-semibold">Designation</label>
+                    <select asp-for="Input.DesignationId" class="form-select" asp-items="Model.DesignationList">
+                        <option value="">-- Select Designation --</option>
+                    </select>
+                    <span asp-validation-for="Input.DesignationId" class="text-danger small"></span>
+                </div>
+                <div class="col-12 mt-2">
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="bi bi-check-lg"></i> Save Employee
+                    </button>
+                    <a href="/Employees" class="btn btn-outline-secondary ms-2">Cancel</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

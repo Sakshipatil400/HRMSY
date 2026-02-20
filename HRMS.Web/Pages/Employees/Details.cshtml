@@ -1,0 +1,79 @@
+﻿@page "{id:int}"
+@model HRMS.Web.Pages.Employees.DetailsModel
+@{
+    ViewData["Title"] = "Employee Details";
+    ViewData["ActivePage"] = "Employees";
+}
+
+@if (Model.Employee == null)
+{
+    <div class="alert alert-warning">Employee not found.</div>
+    return;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0"><i class="bi bi-person-badge text-primary"></i> Employee Profile</h4>
+    <div>
+        <a href="/Employees/Edit/@Model.Employee.Id" class="btn btn-warning">
+            <i class="bi bi-pencil"></i> Edit
+        </a>
+        <a href="/Employees" class="btn btn-outline-secondary ms-2">
+            <i class="bi bi-arrow-left"></i> Back
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center p-4">
+            <div class="bg-primary bg-opacity-10 rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                 style="width:90px;height:90px">
+                <i class="bi bi-person-fill text-primary" style="font-size:3rem"></i>
+            </div>
+            <h5 class="fw-bold">@Model.Employee.FullName</h5>
+            <p class="text-muted mb-1">@Model.Employee.DesignationTitle</p>
+            <span class="badge bg-primary mb-3">@Model.Employee.EmployeeCode</span>
+            <div>
+                @if (Model.Employee.Status == HRMS.Domain.Enums.EmploymentStatus.Active)
+                {
+                    <span class="badge bg-success fs-6 py-2 px-3">Active</span>
+                }
+                else
+                {
+                    <span class="badge bg-danger fs-6 py-2 px-3">@Model.Employee.Status</span>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h6 class="fw-bold text-muted border-bottom pb-2 mb-3">
+                    <i class="bi bi-info-circle"></i> Personal Details
+                </h6>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="text-muted small">Email</div>
+                        <div class="fw-semibold">@Model.Employee.Email</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-muted small">Phone</div>
+                        <div class="fw-semibold">@Model.Employee.Phone</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-muted small">Department</div>
+                        <div class="fw-semibold">@Model.Employee.DepartmentName</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-muted small">Designation</div>
+                        <div class="fw-semibold">@Model.Employee.DesignationTitle</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-muted small">Date of Joining</div>
+                        <div class="fw-semibold">@Model.Employee.DateOfJoining.ToString("dd MMM yyyy")</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

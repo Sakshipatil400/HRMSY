@@ -1,0 +1,109 @@
+﻿@page
+@model HRMS.Web.Pages.Employees.IndexModel
+@{
+    ViewData["Title"] = "Employees";
+    ViewData["ActivePage"] = "Employees";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0"><i class="bi bi-people text-primary"></i> Employees</h4>
+    <a href="/Employees/Create" class="btn btn-primary">
+        <i class="bi bi-person-plus"></i> Add Employee
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form method="get">
+            <div class="row g-2">
+                <div class="col-md-4">
+                    <input type="text" name="searchTerm" value="@Model.SearchTerm"
+                           class="form-control" placeholder="Search by name, code or email..." />
+                </div>
+                <div class="col-md-3">
+                    <select name="departmentId" class="form-select">
+                        <option value="">All Departments</option>
+                        @foreach (var dept in Model.Departments)
+                        {
+                            <option value="@dept.Id" selected="@(Model.DepartmentId == dept.Id)">
+                                @dept.Name
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-outline-primary">
+                        <i class="bi bi-search"></i> Search
+                    </button>
+                    <a href="/Employees" class="btn btn-outline-secondary">
+                        <i class="bi bi-x"></i> Clear
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Joining Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Employees.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            <i class="bi bi-inbox fs-4 d-block mb-2"></i>
+                            No employees found. <a href="/Employees/Create">Add one now</a>
+                        </td>
+                    </tr>
+                }
+                @foreach (var emp in Model.Employees)
+                {
+                    <tr>
+                        <td><span class="badge bg-secondary">@emp.EmployeeCode</span></td>
+                        <td>
+                            <div class="fw-semibold">@emp.FullName</div>
+                            <div class="text-muted small">@emp.Email</div>
+                        </td>
+                        <td>@emp.DepartmentName</td>
+                        <td>@emp.DesignationTitle</td>
+                        <td>@emp.DateOfJoining.ToString("dd MMM yyyy")</td>
+                        <td>
+                            @if (emp.Status == HRMS.Domain.Enums.EmploymentStatus.Active)
+                            {
+                                <span class="badge bg-success">Active</span>
+                            }
+                            else if (emp.Status == HRMS.Domain.Enums.EmploymentStatus.Resigned)
+                            {
+                                <span class="badge bg-warning">Resigned</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Terminated</span>
+                            }
+                        </td>
+                        <td>
+                            <a href="/Employees/Details/@emp.Id" class="btn btn-sm btn-outline-info">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a href="/Employees/Edit/@emp.Id" class="btn btn-sm btn-outline-warning">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,77 @@
+﻿@page
+@model HRMS.Web.Pages.Payroll.GenerateModel
+@{
+    ViewData["Title"] = "Generate Payroll";
+    ViewData["ActivePage"] = "Payroll";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0"><i class="bi bi-cash text-primary"></i> Generate Payroll</h4>
+    <a href="/Payroll" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Back
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <div class="mb-3">
+                        <label asp-for="Input.EmployeeId" class="form-label fw-semibold">Employee</label>
+                        <select asp-for="Input.EmployeeId" class="form-select" asp-items="Model.EmployeeList">
+                            <option value="">-- Select Employee --</option>
+                        </select>
+                        <span asp-validation-for="Input.EmployeeId" class="text-danger small"></span>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="Input.Month" class="form-label fw-semibold">Month</label>
+                            <select asp-for="Input.Month" class="form-select">
+                                @for (int m = 1; m <= 12; m++)
+                                {
+                                    <option value="@m">@new DateTime(2024, m, 1).ToString("MMMM")</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Input.Year" class="form-label fw-semibold">Year</label>
+                            <select asp-for="Input.Year" class="form-select">
+                                @for (int y = DateTime.Now.Year; y >= DateTime.Now.Year - 3; y--)
+                                {
+                                    <option value="@y">@y</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Input.BasicSalary" class="form-label fw-semibold">Basic Salary (Rs.)</label>
+                        <input asp-for="Input.BasicSalary" type="number" step="0.01" class="form-control" placeholder="e.g. 50000" />
+                        <span asp-validation-for="Input.BasicSalary" class="text-danger small"></span>
+                    </div>
+                    <div class="alert alert-info small">
+                        <i class="bi bi-info-circle"></i>
+                        <strong>Auto calculated:</strong>
+                        HRA = 40% of Basic | PF = 12% of Basic | ESI = 0.75% of Gross
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Input.WorkingDays" class="form-label fw-semibold">Working Days</label>
+                        <input asp-for="Input.WorkingDays" type="number" class="form-control" value="26" />
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="Input.PresentDays" class="form-label fw-semibold">Present Days</label>
+                        <input asp-for="Input.PresentDays" type="number" class="form-control" value="26" />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-calculator"></i> Generate Payroll
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

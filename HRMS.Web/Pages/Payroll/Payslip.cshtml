@@ -1,0 +1,116 @@
+﻿@page "{id:int}"
+@model HRMS.Web.Pages.Payroll.PayslipModel
+@{
+    ViewData["Title"] = "Payslip";
+    ViewData["ActivePage"] = "Payroll";
+}
+
+@if (Model.Payroll == null)
+{
+    <div class="alert alert-warning">Payroll record not found.</div>
+    return;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 d-print-none">
+    <h4 class="fw-bold mb-0"><i class="bi bi-file-earmark-text text-primary"></i> Payslip</h4>
+    <div>
+        <button onclick="window.print()" class="btn btn-outline-primary">
+            <i class="bi bi-printer"></i> Print
+        </button>
+        <a href="/Payroll" class="btn btn-outline-secondary ms-2">
+            <i class="bi bi-arrow-left"></i> Back
+        </a>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+        <div class="text-center border-bottom pb-3 mb-4">
+            <h4 class="fw-bold text-primary">HRMS Company</h4>
+            <p class="text-muted mb-1">Salary Slip for @new DateTime(Model.Payroll.Year, Model.Payroll.Month, 1).ToString("MMMM yyyy")</p>
+            <span class="badge bg-success">@Model.Payroll.Status</span>
+        </div>
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <table class="table table-borderless table-sm mb-0">
+                    <tr>
+                        <td class="text-muted">Employee Name</td>
+                        <td class="fw-semibold">@Model.Payroll.EmployeeName</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Employee Code</td>
+                        <td>@Model.Payroll.EmployeeCode</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Department</td>
+                        <td>@Model.Payroll.DepartmentName</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="col-md-6">
+                <table class="table table-borderless table-sm mb-0">
+                    <tr>
+                        <td class="text-muted">Pay Period</td>
+                        <td class="fw-semibold">@new DateTime(Model.Payroll.Year, Model.Payroll.Month, 1).ToString("MMMM yyyy")</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Working Days</td>
+                        <td>@Model.Payroll.WorkingDays</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Present Days</td>
+                        <td>@Model.Payroll.PresentDays</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <h6 class="fw-bold text-success border-bottom pb-2">Earnings</h6>
+                <table class="table table-sm">
+                    <tr><td>Basic Salary</td><td class="text-end">Rs.@Model.Payroll.BasicSalary.ToString("N2")</td></tr>
+                    <tr><td>HRA (40%)</td><td class="text-end">Rs.@Model.Payroll.HRA.ToString("N2")</td></tr>
+                    <tr><td>Travel Allowance</td><td class="text-end">Rs.@Model.Payroll.TravelAllowance.ToString("N2")</td></tr>
+                    <tr class="fw-bold table-success">
+                        <td>Total Earnings</td>
+                        <td class="text-end">Rs.@Model.Payroll.TotalEarnings.ToString("N2")</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="col-md-6">
+                <h6 class="fw-bold text-danger border-bottom pb-2">Deductions</h6>
+                <table class="table table-sm">
+                    <tr><td>Provident Fund (12%)</td><td class="text-end">Rs.@Model.Payroll.ProvidentFund.ToString("N2")</td></tr>
+                    <tr><td>ESI</td><td class="text-end">Rs.@Model.Payroll.ESI.ToString("N2")</td></tr>
+                    <tr><td>Tax Deducted (TDS)</td><td class="text-end">Rs.@Model.Payroll.TaxDeducted.ToString("N2")</td></tr>
+                    <tr class="fw-bold table-danger">
+                        <td>Total Deductions</td>
+                        <td class="text-end">Rs.@Model.Payroll.TotalDeductions.ToString("N2")</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="alert alert-primary text-center mt-2">
+            <h5 class="fw-bold mb-0">Net Salary: Rs.@Model.Payroll.NetSalary.ToString("N2")</h5>
+        </div>
+        <div class="text-muted small text-center mt-3">
+            Generated on @Model.Payroll.GeneratedOn.ToString("dd MMM yyyy") | Computer generated payslip
+        </div>
+    </div>
+</div>
+
+<style>
+    @@media print {
+        .d-print-none {
+            display: none !important;
+        }
+
+        nav, .sidebar {
+            display: none !important;
+        }
+
+        .col-md-10 {
+            width: 100% !important;
+        }
+    }
+</style>

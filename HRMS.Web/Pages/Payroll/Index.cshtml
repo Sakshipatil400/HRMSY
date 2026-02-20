@@ -1,0 +1,107 @@
+﻿@page
+@model HRMS.Web.Pages.Payroll.IndexModel
+@{
+    ViewData["Title"] = "Payroll";
+    ViewData["ActivePage"] = "Payroll";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0"><i class="bi bi-cash-stack text-primary"></i> Payroll</h4>
+    <a href="/Payroll/Generate" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Generate Payroll
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form method="get">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">Month</label>
+                    <select name="month" class="form-select">
+                        @for (int m = 1; m <= 12; m++)
+                        {
+                            <option value="@m" selected="@(Model.Month == m)">
+                                @new DateTime(2024, m, 1).ToString("MMMM")
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">Year</label>
+                    <select name="year" class="form-select">
+                        @for (int y = DateTime.Now.Year; y >= DateTime.Now.Year - 3; y--)
+                        {
+                            <option value="@y" selected="@(Model.Year == y)">@y</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-outline-primary">
+                        <i class="bi bi-filter"></i> Filter
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Employee</th>
+                    <th>Month/Year</th>
+                    <th>Basic Salary</th>
+                    <th>Total Earnings</th>
+                    <th>Total Deductions</th>
+                    <th>Net Salary</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Payrolls.Any())
+                {
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-4">
+                            <i class="bi bi-inbox fs-4 d-block mb-2"></i>
+                            No payroll records. <a href="/Payroll/Generate">Generate now</a>
+                        </td>
+                    </tr>
+                }
+                @foreach (var p in Model.Payrolls)
+                {
+                    <tr>
+                        <td class="fw-semibold">@p.EmployeeName</td>
+                        <td>@new DateTime(p.Year, p.Month, 1).ToString("MMM yyyy")</td>
+                        <td>Rs.@p.BasicSalary.ToString("N2")</td>
+                        <td class="text-success">Rs.@p.TotalEarnings.ToString("N2")</td>
+                        <td class="text-danger">Rs.@p.TotalDeductions.ToString("N2")</td>
+                        <td class="fw-bold">Rs.@p.NetSalary.ToString("N2")</td>
+                        <td>
+                            @if (p.Status == HRMS.Domain.Enums.PayrollStatus.Draft)
+                            {
+                                <span class="badge bg-secondary">Draft</span>
+                            }
+                            else if (p.Status == HRMS.Domain.Enums.PayrollStatus.Approved)
+                            {
+                                <span class="badge bg-success">Approved</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-primary">Paid</span>
+                            }
+                        </td>
+                        <td>
+                            <a href="/Payroll/Payslip/@p.Id" class="btn btn-sm btn-outline-info">
+                                <i class="bi bi-file-earmark-text"></i> Payslip
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
