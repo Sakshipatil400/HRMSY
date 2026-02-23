@@ -19,21 +19,26 @@
                 <div class="col-md-3">
                     <label class="form-label fw-semibold">Month</label>
                     <select name="month" class="form-select">
-                        @for (int m = 1; m <= 12; m++)
-                        {
-                            <option value="@m" selected="@(Model.Month == m)">
-                                @new DateTime(2024, m, 1).ToString("MMMM")
-                            </option>
-                        }
+                        <option value="1" selected="@(Model.Month == 1)">January</option>
+                        <option value="2" selected="@(Model.Month == 2)">February</option>
+                        <option value="3" selected="@(Model.Month == 3)">March</option>
+                        <option value="4" selected="@(Model.Month == 4)">April</option>
+                        <option value="5" selected="@(Model.Month == 5)">May</option>
+                        <option value="6" selected="@(Model.Month == 6)">June</option>
+                        <option value="7" selected="@(Model.Month == 7)">July</option>
+                        <option value="8" selected="@(Model.Month == 8)">August</option>
+                        <option value="9" selected="@(Model.Month == 9)">September</option>
+                        <option value="10" selected="@(Model.Month == 10)">October</option>
+                        <option value="11" selected="@(Model.Month == 11)">November</option>
+                        <option value="12" selected="@(Model.Month == 12)">December</option>
                     </select>
                 </div>
                 <div class="col-md-3">
                     <label class="form-label fw-semibold">Year</label>
                     <select name="year" class="form-select">
-                        @for (int y = DateTime.Now.Year; y >= DateTime.Now.Year - 3; y--)
-                        {
-                            <option value="@y" selected="@(Model.Year == y)">@y</option>
-                        }
+                        <option value="2026" selected="@(Model.Year == 2026)">2026</option>
+                        <option value="2025" selected="@(Model.Year == 2025)">2025</option>
+                        <option value="2024" selected="@(Model.Year == 2024)">2024</option>
                     </select>
                 </div>
                 <div class="col-auto">
@@ -73,9 +78,10 @@
                 }
                 @foreach (var p in Model.Payrolls)
                 {
+                    var monthName = System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(p.Month);
                     <tr>
                         <td class="fw-semibold">@p.EmployeeName</td>
-                        <td>@new DateTime(p.Year, p.Month, 1).ToString("MMM yyyy")</td>
+                        <td>@monthName @p.Year</td>
                         <td>Rs.@p.BasicSalary.ToString("N2")</td>
                         <td class="text-success">Rs.@p.TotalEarnings.ToString("N2")</td>
                         <td class="text-danger">Rs.@p.TotalDeductions.ToString("N2")</td>

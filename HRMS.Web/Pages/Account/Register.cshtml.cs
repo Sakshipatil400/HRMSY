@@ -71,7 +71,7 @@ public class RegisterModel : PageModel
             await _userManager.AddToRoleAsync(user, Input.Role);
             await _signInManager.SignInAsync(user, isPersistent: false);
             TempData["Success"] = $"Account created successfully! Welcome {Input.FullName}.";
-            return RedirectToPage("/Dashboard");
+            return RedirectToPage("/Account/Login");
         }
 
         // Show errors from Identity (e.g. password too weak)

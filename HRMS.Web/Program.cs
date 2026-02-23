@@ -98,6 +98,11 @@ app.UseRouting();
 app.UseAuthentication();    // ← Must come BEFORE UseAuthorization
 app.UseAuthorization();     // ← Checks [Authorize] attributes
 
+app.MapGet("/", context =>
+{
+    context.Response.Redirect("/Account/Login");
+    return Task.CompletedTask;
+});
 app.MapRazorPages();
 app.MapControllers();       // Needed for Identity UI scaffolded pages
 
