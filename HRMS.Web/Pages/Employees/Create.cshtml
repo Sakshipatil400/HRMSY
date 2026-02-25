@@ -1,4 +1,4 @@
-﻿@page
+﻿@page "/Employees/Create"
 @model HRMS.Web.Pages.Employees.CreateModel
 @{
     ViewData["Title"] = "Add Employee";
@@ -15,72 +15,139 @@
 <div class="card border-0 shadow-sm">
     <div class="card-body p-4">
         <form method="post">
-            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            @* Show all validation errors clearly *@
+            @if (Model.ValidationErrors.Any())
+            {
+                <div class="alert alert-danger">
+                    <strong><i class="bi bi-exclamation-triangle"></i> Please fix the following errors:</strong>
+                    <ul class="mb-0 mt-2">
+                        @foreach (var err in Model.ValidationErrors)
+                        {
+                            <li>@err</li>
+                        }
+                    </ul>
+                </div>
+            }
+
             <div class="row g-3">
+
+                <!-- Personal Info -->
                 <div class="col-12">
                     <h6 class="fw-bold text-muted border-bottom pb-2">
                         <i class="bi bi-person"></i> Personal Information
                     </h6>
                 </div>
+
                 <div class="col-md-6">
                     <label asp-for="Input.FirstName" class="form-label fw-semibold">First Name</label>
                     <input asp-for="Input.FirstName" class="form-control" placeholder="John" />
                     <span asp-validation-for="Input.FirstName" class="text-danger small"></span>
                 </div>
+
                 <div class="col-md-6">
                     <label asp-for="Input.LastName" class="form-label fw-semibold">Last Name</label>
                     <input asp-for="Input.LastName" class="form-control" placeholder="Doe" />
                     <span asp-validation-for="Input.LastName" class="text-danger small"></span>
                 </div>
+
                 <div class="col-md-6">
                     <label asp-for="Input.Email" class="form-label fw-semibold">Email</label>
                     <input asp-for="Input.Email" class="form-control" placeholder="john@company.com" />
                     <span asp-validation-for="Input.Email" class="text-danger small"></span>
                 </div>
+
                 <div class="col-md-6">
                     <label asp-for="Input.Phone" class="form-label fw-semibold">Phone</label>
                     <input asp-for="Input.Phone" class="form-control" placeholder="+91 9876543210" />
                     <span asp-validation-for="Input.Phone" class="text-danger small"></span>
                 </div>
+
                 <div class="col-md-6">
                     <label asp-for="Input.DateOfBirth" class="form-label fw-semibold">Date of Birth</label>
                     <input asp-for="Input.DateOfBirth" type="date" class="form-control" />
                     <span asp-validation-for="Input.DateOfBirth" class="text-danger small"></span>
                 </div>
+
                 <div class="col-md-6">
                     <label asp-for="Input.DateOfJoining" class="form-label fw-semibold">Date of Joining</label>
                     <input asp-for="Input.DateOfJoining" type="date" class="form-control" />
                     <span asp-validation-for="Input.DateOfJoining" class="text-danger small"></span>
                 </div>
+
                 <div class="col-12">
                     <label asp-for="Input.Address" class="form-label fw-semibold">Address</label>
                     <textarea asp-for="Input.Address" class="form-control" rows="2" placeholder="Full address"></textarea>
                 </div>
+
+                <!-- Work Info -->
                 <div class="col-12 mt-2">
                     <h6 class="fw-bold text-muted border-bottom pb-2">
                         <i class="bi bi-building"></i> Work Information
                     </h6>
                 </div>
-                <div class="col-md-6">
+
+                <div class="col-md-4">
                     <label asp-for="Input.DepartmentId" class="form-label fw-semibold">Department</label>
                     <select asp-for="Input.DepartmentId" class="form-select" asp-items="Model.DepartmentList">
                         <option value="">-- Select Department --</option>
                     </select>
                     <span asp-validation-for="Input.DepartmentId" class="text-danger small"></span>
                 </div>
-                <div class="col-md-6">
+
+                <div class="col-md-4">
                     <label asp-for="Input.DesignationId" class="form-label fw-semibold">Designation</label>
                     <select asp-for="Input.DesignationId" class="form-select" asp-items="Model.DesignationList">
                         <option value="">-- Select Designation --</option>
                     </select>
                     <span asp-validation-for="Input.DesignationId" class="text-danger small"></span>
                 </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Input.Role" class="form-label fw-semibold">System Role</label>
+                    <select asp-for="Input.Role" class="form-select">
+                        <option value="Employee">Employee</option>
+                        <option value="Manager">Manager</option>
+                        <option value="HR">HR</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                </div>
+
+                <!-- Login Credentials -->
+                <div class="col-12 mt-2">
+                    <h6 class="fw-bold text-muted border-bottom pb-2">
+                        <i class="bi bi-key"></i> Login Credentials
+                    </h6>
+                    <div class="alert alert-info small mb-3">
+                        <i class="bi bi-info-circle"></i>
+                        Password must be at least <strong>6 characters</strong> and contain at least
+                        <strong>one digit</strong> (e.g. <code>Pass123</code>).
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Input.Password" class="form-label fw-semibold">Password</label>
+                    <input asp-for="Input.Password" type="password" class="form-control"
+                           placeholder="e.g. Pass@123" />
+                    <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 d-flex align-items-end">
+                    <div class="form-check mb-2">
+                        <input asp-for="Input.SendWelcomeEmail" class="form-check-input" type="checkbox" />
+                        <label asp-for="Input.SendWelcomeEmail" class="form-check-label fw-semibold">
+                            <i class="bi bi-envelope"></i> Send welcome email with credentials
+                        </label>
+                    </div>
+                </div>
+
                 <div class="col-12 mt-2">
                     <button type="submit" class="btn btn-primary px-4">
-                        <i class="bi bi-check-lg"></i> Save Employee
+                        <i class="bi bi-check-lg"></i> Save Employee & Create Login
                     </button>
                     <a href="/Employees" class="btn btn-outline-secondary ms-2">Cancel</a>
                 </div>
+
             </div>
         </form>
     </div>
